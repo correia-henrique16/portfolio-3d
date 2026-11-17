@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber'
 import './App.css'
 import Experience from './components/Experience'
+import { ScrollControls } from '@react-three/drei'
 
 function App() {
 
@@ -11,7 +12,11 @@ function App() {
         position: [0, 0, 5]
       }}
       >
-        <Experience />
+
+        <ScrollControls pages={4}>
+          <Experience />
+        </ScrollControls>
+        
       </Canvas>
     </div>
     

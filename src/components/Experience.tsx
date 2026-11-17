@@ -1,10 +1,15 @@
-import { ScrollControls } from "@react-three/drei"
 import Avatar from "./Avatar"
+import { useRef } from "react";
+import * as THREE from "three"
+import { useSceneTimeline } from "../hooks/useSceneTimeline";
 
 
 export default function Experience() {
+    const avatarRef = useRef<THREE.Group>(null);
+    const workspaceRef = useRef<THREE.Group>(null)
     
-    
+    useSceneTimeline({ avatarRef, workspaceRef })
+
     return(
         <>  
             {/* para conseguir controlar a camera */}
@@ -12,11 +17,8 @@ export default function Experience() {
 
             <ambientLight intensity={1} />
 
-            <ScrollControls pages={4}>
-                <Avatar />
-            </ScrollControls>
+            <Avatar ref={avatarRef}/>
 
-            
         </>
         
     )
