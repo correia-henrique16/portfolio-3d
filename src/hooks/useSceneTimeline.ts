@@ -7,6 +7,7 @@ import * as THREE from "three"
 interface SceneRefs {
     avatarRef: RefObject<THREE.Group | null>
     workspaceRef?: RefObject<THREE.Group | null>
+    // actionsRef: RefObject<Record<string, THREE.AnimationAction | null>>
 }
 
 export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
@@ -23,7 +24,7 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
         const maxScroll = scroll.el.scrollHeight - scroll.el.clientHeight
         const rawOffset = maxScroll > 0 ? scroll.el.scrollTop / maxScroll : 0
 
-        // Aproxima smoothOffset de rawOffset suavemente (6 = velocidade da suavização)
+        // Aproxima smoothOffset de rawOffset suavemente (6 é a velocidade da suavização)
         smoothOffset.current = THREE.MathUtils.damp(smoothOffset.current, rawOffset, 6, delta)
 
         timeLine.current.seek(smoothOffset.current * timeLine.current.duration())
@@ -35,9 +36,9 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
         if (!avatarRef.current) return
 
         timeLine.current = gsap.timeline({paused: true})
-        avatarRef.current.position.set(-0.5, 0, 0);
-        avatarRef.current.rotation.set(0, Math.PI / 15 , 0)
-        camera.position.set(0, 0.5, 1.5)
+        avatarRef.current.position.set(-0.5, -0.8, 0);
+        avatarRef.current.rotation.set(0, Math.PI / 8 , 0)
+        camera.position.set(0, 0.5, 1.1)
 
         timeLine.current.to( avatarRef.current.position, {
             duration: 5,

@@ -13,7 +13,7 @@ function App() {
       }}
       >
 
-        <ScrollControls pages={4}>
+        <ScrollControls pages={8}>
           <Experience />
         </ScrollControls>
         

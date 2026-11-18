@@ -16,6 +16,7 @@ export default function Experience() {
             {/* <OrbitControls enableZoom={false}/>  */}
 
             <ambientLight intensity={1} />
+            <directionalLight position={[2, 4, 3]} intensity={1.5}/>
 
             <Avatar ref={avatarRef}/>
 
