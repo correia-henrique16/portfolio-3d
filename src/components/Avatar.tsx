@@ -17,24 +17,24 @@ export default function Avatar({ref}: AvatarProps) {
     const currentAnimation = useRef<THREE.AnimationAction | null>(null) // guarda qual animação está ativa agora, para não a reiniciar 60x por segundo
 
     useEffect(() => {
-        const idle = actions['Idle']
-        if (idle) {
-            idle.reset().play()
-            Object.assign(idle, {paused: true})
-            currentAnimation.current = idle
+        const like = actions['Like']
+        if (like) {
+            like.reset().play()
+            Object.assign(like, {paused: true})
+            currentAnimation.current = like
         }
         
         return () => {
-            actions['Idle']?.fadeOut(0.5)
+            actions['Like']?.fadeOut(0.5)
         }
         
     }, [actions])
     
     useFrame(() => {
-        const idle = actions['Idle']
+        const like = actions['Like']
         const floating = actions['Floating']
         const typing = actions['Typing']
-        if (!idle || !floating || !typing) return
+        if (!like || !floating || !typing) return
 
         // trocar de animação sem repetir código
         function changeTo ( newAnimation: THREE.AnimationAction) {
@@ -62,8 +62,8 @@ export default function Avatar({ref}: AvatarProps) {
         // primeiro quarto da página (0% a 25% do scroll)
         if (scroll.offset <= 0.25) {
             
-            changeTo(idle)
-            updateTime(idle, scroll.range(0, 0.25))
+            changeTo(like)
+            updateTime(like, scroll.range(0, 0.25))
 
         // passou dos 25% do scroll
         } else if (scroll.offset <= 0.65) {
