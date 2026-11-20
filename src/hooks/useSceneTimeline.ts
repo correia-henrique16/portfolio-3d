@@ -6,8 +6,7 @@ import * as THREE from "three"
 
 interface SceneRefs {
     avatarRef: RefObject<THREE.Group | null>
-    workspaceRef?: RefObject<THREE.Group | null>
-    // actionsRef: RefObject<Record<string, THREE.AnimationAction | null>>
+    workspaceRef: RefObject<THREE.Group | null>
 }
 
 export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
@@ -29,6 +28,23 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
 
         timeLine.current.seek(smoothOffset.current * timeLine.current.duration())
 
+        if (workspaceRef?.current && avatarRef.current) {
+            // 1. Cola a secretária exatamente na mesma posição e rotação do boneco
+            workspaceRef.current.position.copy(avatarRef.current.position)
+            workspaceRef.current.rotation.copy(avatarRef.current.rotation)
+
+            // 2. Faz crescer suavemente quando o scroll passa dos 65%
+            const targetScale = smoothOffset.current > 0.65 ? 1 : 0
+            const nextScale = THREE.MathUtils.damp(
+                workspaceRef.current.scale.x,
+                targetScale,
+                8, // velocidade da animação
+                delta
+            )
+
+            workspaceRef.current.scale.setScalar(nextScale)
+            workspaceRef.current.visible = nextScale > 0.005
+        }
     })
 
     // Timeline
@@ -55,6 +71,7 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
             y: 0,
             z: 2
         }, 0 )
+
 
         return () => {
             timeLine.current?.kill()

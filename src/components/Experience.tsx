@@ -2,6 +2,7 @@ import Avatar from "./Avatar"
 import { useRef } from "react";
 import * as THREE from "three"
 import { useSceneTimeline } from "../hooks/useSceneTimeline";
+import Workspace from "./Workspace";
 
 
 export default function Experience() {
@@ -19,7 +20,8 @@ export default function Experience() {
             <directionalLight position={[2, 4, 3]} intensity={1.5}/>
 
             <Avatar ref={avatarRef}/>
-
+            <Workspace ref={workspaceRef} />
+            
         </>
         
     )
