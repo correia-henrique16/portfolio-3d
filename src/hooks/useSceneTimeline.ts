@@ -3,6 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber"
 import { type RefObject, useLayoutEffect, useRef } from "react"
 import gsap from "gsap"
 import * as THREE from "three"
+import { TYPING_START } from "../config/scrollConfig"
 
 interface SceneRefs {
     avatarRef: RefObject<THREE.Group | null>
@@ -29,12 +30,12 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
         timeLine.current.seek(smoothOffset.current * timeLine.current.duration())
 
         if (workspaceRef?.current && avatarRef.current) {
-            // 1. Cola a secretária exatamente na mesma posição e rotação do boneco
+            // cola a secretária exatamente na mesma posição e rotação do boneco
             workspaceRef.current.position.copy(avatarRef.current.position)
             workspaceRef.current.rotation.copy(avatarRef.current.rotation)
 
-            // 2. Faz crescer suavemente quando o scroll passa dos 65%
-            const targetScale = smoothOffset.current > 0.65 ? 1 : 0
+
+            const targetScale = smoothOffset.current > TYPING_START ? 1 : 0
             const nextScale = THREE.MathUtils.damp(
                 workspaceRef.current.scale.x,
                 targetScale,
@@ -51,26 +52,36 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
     useLayoutEffect(() => {
         if (!avatarRef.current) return
 
+        const totalDuration = 5
+        const typingStart = totalDuration * 0.65 // 3.25s (ou usa TYPING_START do scrollConfig)
+        const typingDuration = totalDuration - typingStart
+
         timeLine.current = gsap.timeline({paused: true})
         avatarRef.current.position.set(-0.5, -0.8, 0);
         avatarRef.current.rotation.set(0, Math.PI / 8 , 0)
-        camera.position.set(0, 0.5, 1.1)
+        camera.position.set(0, 0.6, 1.1)
 
         timeLine.current.to( avatarRef.current.position, {
-            duration: 5,
+            duration: typingStart,
             x: 0
         }, 0)
 
         timeLine.current.to( avatarRef.current.rotation, {
-            duration: 5,
+            duration: typingStart,
             y: 0
         }, 0)
 
         timeLine.current.to( camera.position, {
-            duration: 5,
-            y: 0,
-            z: 2
+            duration: typingStart,
+            y: 0.2,
+            z: 2.5
         }, 0 )
+
+
+        timeLine.current.to( avatarRef.current.rotation, {
+            duration: typingDuration,
+            y: Math.PI / 2
+        }, typingDuration)
 
 
         return () => {

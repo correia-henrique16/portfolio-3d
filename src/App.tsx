@@ -1,7 +1,8 @@
 import { Canvas } from '@react-three/fiber'
 import './App.css'
 import Experience from './components/Experience'
-import { ScrollControls } from '@react-three/drei'
+import { Scroll, ScrollControls } from '@react-three/drei'
+import { SECTION_HEIGHTS, TOTAL_PAGES } from "./config/scrollConfig"
 
 function App() {
 
@@ -13,8 +14,14 @@ function App() {
       }}
       >
 
-        <ScrollControls pages={8}>
+        <ScrollControls pages={TOTAL_PAGES}>
           <Experience />
+
+          <Scroll html style={{ width: "100%" }}>
+            <section style={{ height: `${SECTION_HEIGHTS.like}vh` }}>...</section>
+            <section style={{ height: `${SECTION_HEIGHTS.floating}vh` }}>...</section>
+            <section style={{ height: `${SECTION_HEIGHTS.typing}vh` }}>...</section>
+          </Scroll>
         </ScrollControls>
         
       </Canvas>

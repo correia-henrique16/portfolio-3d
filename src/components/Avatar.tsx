@@ -2,6 +2,7 @@ import * as THREE from "three"
 import { useAnimations, useGLTF, useScroll } from "@react-three/drei"
 import { useEffect, useRef } from "react"
 import { useFrame } from "@react-three/fiber"
+import { LIKE_END, TYPING_START } from "../config/scrollConfig"
 
 interface AvatarProps{
     ref: React.Ref<THREE.Group>
@@ -59,23 +60,15 @@ export default function Avatar({ref}: AvatarProps) {
             Object.assign(animation, {time: tempo})
         }
 
-        // primeiro quarto da página (0% a 25% do scroll)
-        if (scroll.offset <= 0.25) {
-            
+        if (scroll.offset <= LIKE_END) {
             changeTo(like)
-            updateTime(like, scroll.range(0, 0.25))
-
-        // passou dos 25% do scroll
-        } else if (scroll.offset <= 0.65) {
-
+            updateTime(like, scroll.range(0, LIKE_END))
+        } else if (scroll.offset <= TYPING_START) {
             changeTo(floating)
-            // range(inicio = 0.25, tamanho = 0.40) -> vai de 0.25 até 0.65
-            updateTime(floating, scroll.range(0.25, 0.40))
-
+            updateTime(floating, scroll.range(LIKE_END, TYPING_START - LIKE_END))
         } else {
             changeTo(typing)
-            // range(inicio = 0.65, tamanho = 0.35) -> vai de 0.65 até 1.00
-            updateTime(typing, scroll.range(0.65, 0.35))
+            updateTime(typing, scroll.range(TYPING_START, 1 - TYPING_START))
         }
     })
 
