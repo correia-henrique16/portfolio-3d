@@ -3,7 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber"
 import { type RefObject, useLayoutEffect, useRef } from "react"
 import gsap from "gsap"
 import * as THREE from "three"
-import { TYPING_START } from "../config/scrollConfig"
+import { TYPING_START, LIKE_END } from "../config/scrollConfig"
 
 interface SceneRefs {
     avatarRef: RefObject<THREE.Group | null>
@@ -52,8 +52,8 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
     useLayoutEffect(() => {
         if (!avatarRef.current) return
 
-        const totalDuration = 5
-        const typingStart = totalDuration * 0.65 // 3.25s (ou usa TYPING_START do scrollConfig)
+        const totalDuration = 1
+        const typingStart = TYPING_START
         const typingDuration = totalDuration - typingStart
 
         timeLine.current = gsap.timeline({paused: true})
@@ -62,17 +62,17 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
         camera.position.set(0, 0.6, 1.1)
 
         timeLine.current.to( avatarRef.current.position, {
-            duration: typingStart,
+            duration: LIKE_END,
             x: 0
         }, 0)
 
         timeLine.current.to( avatarRef.current.rotation, {
-            duration: typingStart,
+            duration: LIKE_END,
             y: 0
         }, 0)
 
         timeLine.current.to( camera.position, {
-            duration: typingStart,
+            duration: LIKE_END,
             y: 0.2,
             z: 2.5
         }, 0 )
@@ -80,8 +80,19 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
 
         timeLine.current.to( avatarRef.current.rotation, {
             duration: typingDuration,
-            y: Math.PI / 2
-        }, typingDuration)
+            y: Math.PI / 4
+        }, typingStart)
+
+        timeLine.current.to( avatarRef.current.position, {
+            duration: typingDuration,
+            x: -0.5
+        }, typingStart)
+
+        timeLine.current.to( camera.position, {
+            duration: typingDuration,
+            y: -0.15,
+            z: 3
+        }, typingStart )
 
 
         return () => {
