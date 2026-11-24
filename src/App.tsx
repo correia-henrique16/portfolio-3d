@@ -1,8 +1,11 @@
 import { Canvas } from '@react-three/fiber'
 import './App.css'
-import Experience from './components/Experience'
+import Experience from './components/3d/Experience'
 import { Scroll, ScrollControls } from '@react-three/drei'
-import { SECTION_HEIGHTS, TOTAL_PAGES } from "./config/scrollConfig"
+import { TOTAL_PAGES } from "./config/scrollConfig"
+import { Hero } from './components/sections/Hero'
+import { AboutMe } from './components/sections/AboutMe'
+import { Techs } from './components/sections/Techs'
 
 function App() {
 
@@ -18,10 +21,13 @@ function App() {
           <Experience />
 
           <Scroll html style={{ width: "100%" }}>
-            <section style={{ height: `${SECTION_HEIGHTS.like}vh` }}>...</section>
-            <section style={{ height: `${SECTION_HEIGHTS.floating}vh` }}>...</section>
-            <section style={{ height: `${SECTION_HEIGHTS.typing}vh` }}>...</section>
+
+            <Hero />
+            <AboutMe />
+            <Techs />
+
           </Scroll>
+
         </ScrollControls>
         
       </Canvas>

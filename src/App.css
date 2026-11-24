@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@layer components {
+    .section-base {
+        @apply w-full flex items-center px-6 md:px-16;
+    }
+
+    .section-left {
+        @apply justify-center md:justify-start;
+    }
+
+    .section-right {
+        @apply justify-center md:justify-end;
+    }
+
+    .section-split {
+        @apply flex-col md:flex-row justify-center md:justify-between gap-8;
+    }
+}

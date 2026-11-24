@@ -1,7 +1,7 @@
 import Avatar from "./Avatar"
 import { useRef } from "react";
 import * as THREE from "three"
-import { useSceneTimeline } from "../hooks/useSceneTimeline";
+import { useSceneTimeline } from "../../hooks/useSceneTimeline";
 import Workspace from "./Workspace";
 
 

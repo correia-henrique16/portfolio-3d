@@ -2,7 +2,7 @@ import * as THREE from "three"
 import { useAnimations, useGLTF, useScroll } from "@react-three/drei"
 import { useEffect, useRef } from "react"
 import { useFrame } from "@react-three/fiber"
-import { LIKE_END, TYPING_START } from "../config/scrollConfig"
+import { LIKE_END, TYPING_START } from "../../config/scrollConfig"
 
 interface AvatarProps{
     ref: React.Ref<THREE.Group>
