@@ -4,8 +4,18 @@ export function Hero() {
     return(
         <section className="section-base section-right"
          style={{height: `${SECTION_HEIGHTS.like}vh`}}>
-            <div className="w-full max-w-lg">
-                HENRIQUE
+            <div className="w-full max-w-xl border border-highlight p-6 rounded-2xl">
+                <h1>
+                    Olá! <span>Chamo-me Henrique!</span>
+                </h1>
+
+                <p className="subtitle text-3xl my-2">
+                    Web Developer
+                </p>
+
+                <p className="subtitle text-lg">
+                    Frontend / FullStack
+                </p>
             </div>
         </section>
     )

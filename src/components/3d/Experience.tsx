@@ -13,8 +13,6 @@ export default function Experience() {
 
     return(
         <>  
-            {/* para conseguir controlar a camera */}
-            {/* <OrbitControls enableZoom={false}/>  */}
 
             <ambientLight intensity={1} />
             <directionalLight position={[2, 4, 3]} intensity={1.5}/>
