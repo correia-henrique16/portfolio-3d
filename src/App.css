@@ -26,10 +26,10 @@
 
     p {
         font-family: var(--font-texts);
-        @apply text-text1 text-lg
+        @apply text-text1 text-xl
     }
 
-    h1 {
+    h1, h2 {
         @apply text-text1 text-4xl
     }
 
@@ -41,7 +41,4 @@
         @apply text-text2
     }
 
-    h2 {
-        @apply text-highlight text-4xl
-    }
 }

@@ -6,7 +6,7 @@ export function Techs() {
          style={{height: `${SECTION_HEIGHTS.typing}vh`}}>
 
             <div className="w-full md:max-w-sm text-right">
-                <h2>Tecnologias</h2>
+                <h2>Tecno<span>logias</span></h2>
             </div>
             
             <div className="w-full max-w-lg text-center">

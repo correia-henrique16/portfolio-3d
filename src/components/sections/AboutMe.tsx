@@ -6,7 +6,7 @@ export function AboutMe() {
          style={{height: `${SECTION_HEIGHTS.floating}vh`}}>
 
             <div className="w-full md:max-w-sm text-right">
-                <h2>Sobre mim</h2>
+                <h2>Sobre <span>mim</span></h2>
             </div>
             
             <div className="w-full max-w-lg text-justify">
