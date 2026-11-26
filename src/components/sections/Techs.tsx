@@ -15,7 +15,10 @@ export function Techs() {
             
             <div className="w-full max-w-lg text-center card">
                 {techs.map((tech) => (
-                    <Tech title={tech.title} skills={tech.skills} />
+                    <div key={tech.id} className="w-full m-2">
+                        <Tech title={tech.title} skills={tech.skills} />
+                    </div>
+                    
                 ))}
                 
             </div>

@@ -2,7 +2,6 @@ import * as THREE from "three"
 import { useAnimations, useGLTF, useScroll } from "@react-three/drei"
 import { useEffect, useRef } from "react"
 import { useFrame } from "@react-three/fiber"
-import { LIKE_END, TYPING_START } from "../../config/scrollConfig"
 
 interface AvatarProps{
     ref: React.Ref<THREE.Group>
@@ -37,38 +36,42 @@ export default function Avatar({ref}: AvatarProps) {
         const typing = actions['Typing']
         if (!like || !floating || !typing) return
 
-        // trocar de animação sem repetir código
-        function changeTo ( newAnimation: THREE.AnimationAction) {
-            if (currentAnimation.current == newAnimation) return
-            
-            // despausa a animação anterior para o fadeOut conseguir correr
+        function changeTo(newAnimation: THREE.AnimationAction) {
+            if (currentAnimation.current === newAnimation) return
+
             if (currentAnimation.current) {
-                Object.assign(currentAnimation.current, { paused: true})
+                Object.assign(currentAnimation.current, { paused: true })
                 currentAnimation.current.fadeOut(0.3)
             }
 
             Object.assign(newAnimation, { enabled: true, paused: false })
             newAnimation.reset().fadeIn(0.4).play()
-            Object.assign(newAnimation, { paused: true }) // pausa para ser o scroll a mandar
+            Object.assign(newAnimation, { paused: true })
             currentAnimation.current = newAnimation
         }
 
-        // Avança o relógio da animação consoante o progresso (0 a 1) e velocidade
-        function updateTime (animation: THREE.AnimationAction, progress: number, reps = 1) {
+        function updateTime(animation: THREE.AnimationAction, progress: number, reps = 1) {
             const duracao = animation.getClip().duration
             const tempo = (progress * duracao * reps) % duracao
-            Object.assign(animation, {time: tempo})
+            Object.assign(animation, { time: tempo })
         }
 
-        if (scroll.offset <= LIKE_END) {
+        // Calcula a página atual (0 = Pág 1, 1 = Pág 2, 2 = Pág 3...)
+        const totalPages = scroll.el.clientHeight > 0 ? scroll.el.scrollHeight / scroll.el.clientHeight : 1
+        const currentPage = scroll.offset * (totalPages - 1)
+
+        if (currentPage <= 0.8) {
+            // Pág 1 (0 -> 1): Hero
             changeTo(like)
-            updateTime(like, scroll.range(0, LIKE_END))
-        } else if (scroll.offset <= TYPING_START) {
+            updateTime(like, THREE.MathUtils.clamp(currentPage, 0, 1))
+        } else if (currentPage <= 2) {
+            // Pág 2 (1 -> 2): Sobre Mim
             changeTo(floating)
-            updateTime(floating, scroll.range(LIKE_END, TYPING_START - LIKE_END))
-        } else {
+            updateTime(floating, THREE.MathUtils.clamp(currentPage - 1, 0, 1))
+        } else if (currentPage <= 3){
+            // Pág 3+ (2 -> 3): Tecnologias e saída de cena
             changeTo(typing)
-            updateTime(typing, scroll.range(TYPING_START, 1 - TYPING_START))
+            updateTime(typing, THREE.MathUtils.clamp(currentPage - 2, 0, 1))
         }
     })
 

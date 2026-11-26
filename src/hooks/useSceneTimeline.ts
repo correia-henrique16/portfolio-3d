@@ -3,7 +3,6 @@ import { useFrame, useThree } from "@react-three/fiber"
 import { type RefObject, useLayoutEffect, useRef } from "react"
 import gsap from "gsap"
 import * as THREE from "three"
-import { TYPING_START, LIKE_END } from "../config/scrollConfig"
 
 interface SceneRefs {
     avatarRef: RefObject<THREE.Group | null>
@@ -24,22 +23,24 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
         const maxScroll = scroll.el.scrollHeight - scroll.el.clientHeight
         const rawOffset = maxScroll > 0 ? scroll.el.scrollTop / maxScroll : 0
 
-        // Aproxima smoothOffset de rawOffset suavemente (6 é a velocidade da suavização)
-        smoothOffset.current = THREE.MathUtils.damp(smoothOffset.current, rawOffset, 6, delta)
+        // calcula quantas páginas totais existem e qual a página atual
+        const totalPages = scroll.el.clientHeight > 0 ? scroll.el.scrollHeight / scroll.el.clientHeight : 1
+        const rawPage = rawOffset * (totalPages - 1)
 
-        timeLine.current.seek(smoothOffset.current * timeLine.current.duration())
+        smoothOffset.current = THREE.MathUtils.damp(smoothOffset.current, rawPage, 6, delta)
+
+        timeLine.current.seek(smoothOffset.current)
 
         if (workspaceRef?.current && avatarRef.current) {
-            // cola a secretária exatamente na mesma posição e rotação do boneco
             workspaceRef.current.position.copy(avatarRef.current.position)
             workspaceRef.current.rotation.copy(avatarRef.current.rotation)
 
+            const targetScale = rawPage > 2 ? 1 : 0
 
-            const targetScale = smoothOffset.current > TYPING_START ? 1 : 0
             const nextScale = THREE.MathUtils.damp(
                 workspaceRef.current.scale.x,
                 targetScale,
-                8, // velocidade da animação
+                4,
                 delta
             )
 
@@ -52,48 +53,49 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
     useLayoutEffect(() => {
         if (!avatarRef.current) return
 
-        const totalDuration = 1
-        const typingStart = TYPING_START
-        const typingDuration = totalDuration - typingStart
-
         timeLine.current = gsap.timeline({paused: true})
         avatarRef.current.position.set(-0.5, -0.8, 0);
         avatarRef.current.rotation.set(0, Math.PI / 8 , 0)
         camera.position.set(0, 0.6, 1.1)
-
+        
+        // da hero para o sobre mim
         timeLine.current.to( avatarRef.current.position, {
-            duration: LIKE_END,
+            duration: 0.75,
             x: 0
-        }, 0)
+        }, 0.25)
 
         timeLine.current.to( avatarRef.current.rotation, {
-            duration: LIKE_END,
+            duration: 0.75,
             y: 0
-        }, 0)
+        }, 0.25)
 
         timeLine.current.to( camera.position, {
-            duration: LIKE_END,
+            duration: 0.75,
             y: 0.2,
             z: 2.5
-        }, 0 )
+        }, 0.25 )
 
-
+        // sobre mim para tecnologias
         timeLine.current.to( avatarRef.current.rotation, {
-            duration: typingDuration,
+            duration: 0.5,
             y: Math.PI / 4
-        }, typingStart)
+        }, 1.5)
 
         timeLine.current.to( avatarRef.current.position, {
-            duration: typingDuration,
+            duration: 0.5,
             x: -0.5
-        }, typingStart)
+        }, 1.5)
 
         timeLine.current.to( camera.position, {
-            duration: typingDuration,
+            duration: 0.5,
             y: -0.15,
             z: 3
-        }, typingStart )
-
+        }, 1.5 )
+        
+        timeLine.current.to(avatarRef.current.position, {
+            duration: 1,
+            y: 2,
+        }, 3)
 
         return () => {
             timeLine.current?.kill()

@@ -2,13 +2,13 @@ import { Canvas } from '@react-three/fiber'
 import './App.css'
 import Experience from './components/3d/Experience'
 import { Scroll, ScrollControls } from '@react-three/drei'
-import { TOTAL_PAGES } from "./config/scrollConfig"
 import { Hero } from './components/sections/Hero'
 import { AboutMe } from './components/sections/AboutMe'
 import { Techs } from './components/sections/Techs'
+import Projects from './components/sections/Projects'
 
 function App() {
-
+  
   return (
     <div className='h-screen w-screen'>
       <Canvas camera={{
@@ -17,14 +17,18 @@ function App() {
       }}
       >
 
-        <ScrollControls pages={TOTAL_PAGES}>
+        <ScrollControls pages={4} damping={0.2}>
           <Experience />
 
-          <Scroll html style={{ width: "100%" }}>
+          <Scroll html>
 
-            <Hero />
-            <AboutMe />
-            <Techs />
+            <div className='w-screen'>
+              <Hero />
+              <AboutMe />
+              <Techs />
+
+              <Projects />
+            </div>
 
           </Scroll>
 
