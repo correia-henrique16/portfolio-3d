@@ -9,7 +9,7 @@ export function AboutMe() {
                 <h2>Sobre <span>mim</span></h2>
             </div>
             
-            <div className="w-full max-w-lg text-justify">
+            <div className="w-full max-w-lg text-justify card">
                 <p className="my-5">
                     Sou recém-licenciado em <span>Informática e Tecnologias Multimédia</span>, com interesse principal em desenvolvimento <span>Front-End</span> e <span>tecnologias web</span>. 
                 </p>

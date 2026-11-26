@@ -1,6 +1,10 @@
 import { SECTION_HEIGHTS } from "../../config/scrollConfig"
+import { techs } from "../../data/techs"
+import Tech from "../utils/TechSkills"
 
 export function Techs() {
+
+
     return(
         <section className="section-base section-split max-w-full"
          style={{height: `${SECTION_HEIGHTS.typing}vh`}}>
@@ -9,9 +13,11 @@ export function Techs() {
                 <h2>Tecno<span>logias</span></h2>
             </div>
             
-            <div className="w-full max-w-lg text-center">
-                <p>React</p>
-                <p>Next</p>
+            <div className="w-full max-w-lg text-center card">
+                {techs.map((tech) => (
+                    <Tech title={tech.title} skills={tech.skills} />
+                ))}
+                
             </div>
         </section>
     )

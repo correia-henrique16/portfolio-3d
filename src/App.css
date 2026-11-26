@@ -17,6 +17,18 @@
     .section-split {
         @apply flex-col md:flex-row justify-center md:justify-between md:px-30;
     }
+
+    .skill-badge {
+    @apply w-14 h-14 flex items-center justify-center rounded-xl
+           bg-highlight/5 border border-emerald-500/25
+           transition-all duration-300
+           group-hover:border-emerald-400 group-hover:bg-highlight/20
+           group-hover:-translate-y-1;
+  }
+
+  .skill-card {
+    @apply flex flex-col items-center gap-2 text-center;
+  }
 }
 
 @layer texts {
@@ -33,12 +45,26 @@
         @apply text-text1 text-4xl
     }
 
-    span {
+    span{
         @apply text-highlight
     }
 
     .subtitle {
         @apply text-text2
+    }
+
+    .card {
+        @apply bg-zinc-900/60 border border-highlight p-6 rounded-2xl backdrop-blur-md
+    }
+
+    .h3-techs {
+        font-family: var(--font-texts);;
+        @apply text-lg font-bold text-highlight/85 uppercase mb-4
+    }
+
+    .span-skills {
+        font-family: var(--font-texts);
+        @apply text-sm text-text1 group-hover:text-highlight transition-colors
     }
 
 }
