@@ -1,27 +1,28 @@
 export const techs = [
     {
-        id: 1,
         title: "Frontend",
         skills: [
-            { id: 1, name: "React", icon: "./src/assets/skills/react.svg" },
-            { id: 2, name: "Next.js", icon: "./src/assets/skills/nextjs.svg" },
-            { id: 3, name: "TypeScript", icon: "./src/assets/skills/typeScript.svg" },
-            { id: 4, name: "JavaScript", icon: "./src/assets/skills/javaScript.svg" },
-            { id: 5, name: "Tailwind CSS", icon: "./src/assets/skills/tailwind.svg" },
+            { name: "React", icon: "./src/assets/skills/react.svg" },
+            { name: "Next.js", icon: "./src/assets/skills/nextjs.svg" },
+            { name: "TypeScript", icon: "./src/assets/skills/typeScript.svg" },
+            { name: "JavaScript", icon: "./src/assets/skills/javaScript.svg" },
+            { name: "Tailwind CSS", icon: "./src/assets/skills/tailwind.svg" },
+            { name: "HTML5", icon: "./src/assets/skills/html5.svg" },
+            { name: "CSS3", icon: "./src/assets/skills/css3.svg" },
         ],
     },
     {
-        id: 2,
         title: "Backend",
         skills: [
-            { id: 1, name: "Node.js", icon: "./src/assets/skills/nodejs.svg" },
+            { name: "Node.js", icon: "./src/assets/skills/nodejs.svg" },
+            { name: "Fastify", icon: "./src/assets/skills/fastify.svg" },
+            { name: "Supabase", icon: "./src/assets/skills/supabase.svg" },
         ],
     },
     {
-        id: 3,
         title: "Ferramentas",
         skills: [
-            { id: 1, name: "Git", icon: "./src/assets/skills/git.svg"}
+            { name: "Git", icon: "./src/assets/skills/git.svg"}
         ],
     },
 ]

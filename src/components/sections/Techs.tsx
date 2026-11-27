@@ -1,6 +1,6 @@
 import { SECTION_HEIGHTS } from "../../config/scrollConfig"
 import { techs } from "../../data/techs"
-import Tech from "../utils/TechSkills"
+import TechSkills from "../utils/TechSkills"
 
 export function Techs() {
 
@@ -15,8 +15,8 @@ export function Techs() {
             
             <div className="w-full max-w-lg text-center card">
                 {techs.map((tech) => (
-                    <div key={tech.id} className="w-full m-2">
-                        <Tech title={tech.title} skills={tech.skills} />
+                    <div key={tech.title} className="w-full m-2">
+                        <TechSkills title={tech.title} skills={tech.skills} />
                     </div>
                     
                 ))}
