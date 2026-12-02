@@ -1,7 +1,10 @@
+import { useRef } from "react"
 import { techs } from "../../data/techs"
 
-interface ProjectInterface {
+export interface ProjectInterface {
+    id?: number
     name: string
+    subtitle?: string
     description: string
     projectTechs: string[]
     icon: string
@@ -14,39 +17,130 @@ interface ProjectCardProps {
     project: ProjectInterface
 }
 
-export default function ProjectCard({project}: ProjectCardProps) {
+export default function ProjectCard({ project }: ProjectCardProps) {
+    const { description, githubUrl, icon, liveUrl, name, subtitle, projectTechs, video } = project
+    const videoRef = useRef<HTMLVideoElement>(null)
 
-    const { description, githubUrl, icon, liveUrl, name, projectTechs, video } = project
+    const primaryLink = liveUrl || githubUrl
 
-    return(
-        <>
-            <h3 className="h3-techs">
-                {name}
-            </h3>
+    const handleMouseEnter = () => {
+        if (videoRef.current && video) {
+            videoRef.current.play().catch(() => {})
+        }
+    }
 
-            <div className="skill-badge">
-                <img src={icon} alt={`${name}-logo`} className="w-7 h-7 object-contain" />
-            </div>
+    const handleMouseLeave = () => {
+        if (videoRef.current) {
+            videoRef.current.pause()
+            videoRef.current.currentTime = 0
+        }
+    }
 
-            <div className="flex flex-wrap gap-5 justify-center">
+    return (
+        <div
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+            className="group flex flex-col justify-between w-full h-full rounded-2xl bg-[#181818] border border-neutral-800 hover:border-emerald-500/40 p-5 transition-all duration-300"
+        >
+            <div>
+                <div className="relative h-52 w-full rounded-xl bg-cardBg border border-neutral-800/80 overflow-hidden flex items-center justify-center">
+                    
 
-                {projectTechs.map((techName) => {
-                    const techData = techs.flatMap(category => category.skills)
-                                        .find(t => t.name.toLowerCase() === techName.toLowerCase())
-                    return (
-                        <div
-                            key={techName}
-                            className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400"
-                        >
-                            {techData?.icon && (
-                                <img src={techData.icon} alt={techName} className="w-4 h-4 object-contain" />
-                            )}
-                            <span>{techName}</span>
+                    <div className={`flex items-center justify-center transition-all duration-300 ${video ? "group-hover:opacity-0 group-hover:scale-95" : ""}`}>
+                        <div className="w-30 h-30 rounded-2xl overflow-hidden border border-neutral-700/80 shadow-lg flex items-center justify-center">
+                            <img
+                                src={icon}
+                                alt={`${name}-logo`}
+                                className="w-full h-full object-cover"
+                            />
                         </div>
-                    )
-                })}
+                    </div>
 
+                    {video && (
+                        <video
+                            ref={videoRef}
+                            src={video}
+                            muted
+                            loop
+                            playsInline
+                            preload="metadata"
+                            className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                        />
+                    )}
+
+                    {primaryLink && (
+                        <a
+                            href={primaryLink}
+                            target="_blank"
+                            title={"Ver projeto"}
+                            className="absolute bottom-3 right-3 z-10 w-10 h-10 rounded-full bg-[#181818]/90 border border-neutral-700 text-white flex items-center justify-center hover:bg-emerald-500 hover:text-black hover:border-emerald-500 transition-all duration-200"
+                        >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
+                            </svg>
+                        </a>
+                    )}
+                </div>
+
+                <div className="mt-5 flex flex-col gap-1">
+                    <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-xl font-bold text-white tracking-tight">
+                            {name}
+                        </h3>
+
+                        {liveUrl && githubUrl && (
+                            <a
+                                href={githubUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-xs text-neutral-400 hover:text-emerald-400 transition-colors"
+                            >
+                                GitHub ↗
+                            </a>
+                        )}
+                    </div>
+
+                    {subtitle && (
+                        <p className="text-sm text-emerald-400/90 font-medium">
+                            {subtitle}
+                        </p>
+                    )}
+
+                    <p className="mt-3 text-xs text-neutral-400 leading-relaxed">
+                        {description}
+                    </p>
+                </div>
             </div>
-        </>
+
+
+
+
+            <div className="mt-6 pt-4 border-t border-neutral-800/80">
+                <span className="project-techs-title">
+                    Tecnologias
+                </span>
+
+                <div className="grid grid-cols-4 gap-3">
+                    {projectTechs.map((techName) => {
+                        const techData = techs
+                            .flatMap((category) => category.skills)
+                            .find((t) => t.name.toLowerCase() === techName.toLowerCase())
+
+                        return (
+                            <div key={techName} className="flex flex-col items-center text-center gap-1.5">
+                                <div className="w-10 h-10 rounded-lg bg-text1/5 border border-neutral-800 flex items-center justify-center p-2">
+                                    {techData?.icon && (
+                                        <img src={techData.icon} alt={techName} className="w-full h-full object-contain" />
+                                    )}
+                                </div>
+                                <span className="project-tech">
+                                    {techName}
+                                </span>
+                            </div>
+                        )
+                    })}
+                </div>
+            </div>
+        </div>
     )
 }
