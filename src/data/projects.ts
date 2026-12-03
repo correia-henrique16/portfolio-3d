@@ -1,6 +1,6 @@
 export const projects = [
     {
-        name: "Dev-Notes",
+        name: "DevNotes",
         description: "description",
         projectTechs: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Fastify"],
         icon: "./src/assets/projects/dev-notes/logo.png",
@@ -9,7 +9,7 @@ export const projects = [
         liveUrl: "https://dev-notes-nu-khaki.vercel.app"
     },
     {
-        name: "Wavi Fit",
+        name: "Wavi-Fit",
         description: "description",
         projectTechs: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
         icon: "./src/assets/projects/wavi-fit/logo.png",
@@ -18,7 +18,7 @@ export const projects = [
         liveUrl: "https://wavi-fit.vercel.app"
     },
     {
-        name: "Gym tracker",
+        name: "Gym Tracker",
         description: "description",
         projectTechs: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
         icon: "./src/assets/projects/gym-tracker/logo.png",

@@ -3,6 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber"
 import { type RefObject, useLayoutEffect, useRef } from "react"
 import gsap from "gsap"
 import * as THREE from "three"
+import { getPageFactor } from "../config/constant"
 
 interface SceneRefs {
     avatarRef: RefObject<THREE.Group | null>
@@ -20,12 +21,13 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
     useFrame((_, delta) => {
         if (!timeLine.current) return
 
-        const maxScroll = scroll.el.scrollHeight - scroll.el.clientHeight
-        const rawOffset = maxScroll > 0 ? scroll.el.scrollTop / maxScroll : 0
+        const factor = getPageFactor()
+        const h = scroll.el.clientHeight
 
-        // calcula quantas páginas totais existem e qual a página atual
-        const totalPages = scroll.el.clientHeight > 0 ? scroll.el.scrollHeight / scroll.el.clientHeight : 1
-        const rawPage = rawOffset * (totalPages - 1)
+        const maxT = timeLine.current.duration()
+        const rawPage = h > 0
+            ? Math.min(scroll.el.scrollTop / (h * factor), maxT)
+            : 0
 
         smoothOffset.current = THREE.MathUtils.damp(smoothOffset.current, rawPage, 6, delta)
 

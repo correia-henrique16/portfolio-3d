@@ -6,6 +6,7 @@ import { Hero } from './components/sections/Hero'
 import { AboutMe } from './components/sections/AboutMe'
 import { Techs } from './components/sections/Techs'
 import Projects from './components/sections/Projects'
+import { getPageFactor, SECTIONS } from './config/constant'
 
 function App() {
   
@@ -17,7 +18,7 @@ function App() {
       }}
       >
 
-        <ScrollControls pages={4} damping={0.2}>
+        <ScrollControls pages={SECTIONS * getPageFactor()} damping={0.2}>
           <Experience />
 
           <Scroll html>
