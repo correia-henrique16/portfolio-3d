@@ -6,7 +6,7 @@ export function Techs() {
 
 
     return(
-        <section className="section-base section-split max-w-full"
+        <section id="techs" className="section-base section-split max-w-full"
          style={{height: `${SECTION_HEIGHTS.typing}vh`}}>
 
             <div className="w-full md:max-w-sm text-right">

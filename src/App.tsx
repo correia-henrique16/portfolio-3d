@@ -7,11 +7,14 @@ import { AboutMe } from './components/sections/AboutMe'
 import { Techs } from './components/sections/Techs'
 import Projects from './components/sections/Projects'
 import { getPageFactor, SECTIONS } from './config/constant'
+import { Navbar } from './components/sections/NavBar'
+import { ScrollBridge } from './components/utils/ScrollBridge'
 
 function App() {
   
   return (
     <div className='h-screen w-screen'>
+      <Navbar />
       <Canvas camera={{
         fov: 64,
         position: [0, 0, 5]
@@ -19,6 +22,7 @@ function App() {
       >
 
         <ScrollControls pages={SECTIONS * getPageFactor()} damping={0.2}>
+          <ScrollBridge />
           <Experience />
 
           <Scroll html>
