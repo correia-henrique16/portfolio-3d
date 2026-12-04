@@ -106,7 +106,8 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                         </p>
                     )}
 
-                    <p className="mt-3 text-xs text-neutral-400 leading-relaxed">
+                    {/* altura fixa de 3 linhas */}
+                    <p className="mt-3 text-xs text-neutral-400 leading-relaxed line-clamp-3 min-h-15">
                         {description}
                     </p>
                 </div>
@@ -119,8 +120,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 <span className="project-techs-title">
                     Tecnologias
                 </span>
-
-                <div className="grid grid-cols-4 gap-3">
+                
+                {/* reserva sempre 2 linhas */}
+                <div className="grid grid-cols-4 gap-3 min-h-44 content-start">
                     {projectTechs.map((techName) => {
                         const techData = techs
                             .flatMap((category) => category.skills)

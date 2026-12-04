@@ -5,6 +5,7 @@ const links = [
     { id: 'about', label: 'Sobre mim' },
     { id: 'techs', label: 'Techs' },
     { id: 'projects', label: 'Projetos' },
+    { id: 'contacts', label: 'Contactos' },
 ]
 
 export function Navbar() {

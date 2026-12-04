@@ -10,6 +10,7 @@ import { getPageFactor, SECTIONS } from './config/constant'
 import { Navbar } from './components/sections/NavBar'
 import { ScrollBridge } from './components/utils/ScrollBridge'
 import { Sidebar } from './components/sections/SideBar'
+import { Contacts } from './components/sections/Contacts'
 
 function App() {
   
@@ -35,6 +36,7 @@ function App() {
               <Techs />
 
               <Projects />
+              <Contacts />
             </div>
 
           </Scroll>

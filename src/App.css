@@ -45,6 +45,10 @@
         @apply text-text1 text-4xl
     }
 
+    h2 {
+        @apply uppercase
+    }
+
     span{
         @apply text-highlight
     }
