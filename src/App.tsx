@@ -9,12 +9,14 @@ import Projects from './components/sections/Projects'
 import { getPageFactor, SECTIONS } from './config/constant'
 import { Navbar } from './components/sections/NavBar'
 import { ScrollBridge } from './components/utils/ScrollBridge'
+import { Sidebar } from './components/sections/SideBar'
 
 function App() {
   
   return (
     <div className='h-screen w-screen'>
       <Navbar />
+      <Sidebar />
       <Canvas camera={{
         fov: 64,
         position: [0, 0, 5]
