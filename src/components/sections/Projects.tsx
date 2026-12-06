@@ -11,7 +11,9 @@ export default function Projects() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full auto-rows-fr">
 
                 {projects.map((project) => (
-                    <ProjectCard project={project} />
+                    <div key={project.name}>
+                        <ProjectCard project={project} />
+                    </div>
                 ))}
                 
             </div>

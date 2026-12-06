@@ -11,12 +11,15 @@ export function AboutMe() {
             
             <div className="w-full max-w-lg text-justify card">
                 <p className="my-5">
-                    Sou recém-licenciado em <span>Informática e Tecnologias Multimédia</span>, com interesse principal em desenvolvimento <span>Front-End</span> e <span>tecnologias web</span>. 
+                    Sou recém-licenciado em Informática e Tecnologias Multimédia e foco-me em <span>frontend</span>. Construo interfaces com React, Next.js e TypeScript. 
                 </p>
 
                 <p className="my-5">
-                    Procuro uma oportunidade como Junior Developer onde possa <span>desenvolver</span> competências, <span>aprender</span> com uma equipa experiente 
-                    e <span>contribuir</span> para projetos reais.
+                    Estou também a aprender <span>backend</span>. No DevNotes, implementei a <span>autenticação</span> de raiz (registo, login com JWT e rotas protegidas) para perceber como funciona por baixo. Este portfólio, com <span>avatar 3D</span> incluído, nasceu para ter o primeiro contacto com <span>Three.js</span>.
+                </p>
+
+                <p className="my-5">
+                    Procuro a minha <span>primeira oportunidade</span> como Frontend Developer. Se achas que me encaixo na tua equipa, <span>fala comigo</span>!
                 </p>
                     
             </div>

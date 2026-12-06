@@ -1,4 +1,6 @@
 import { SECTION_HEIGHTS } from "../../config/scrollConfig"
+import { scrollToSection } from "../utils/scrollToSection"
+import { ScrollHint } from "../utils/ScrollHint"
 
 export function Hero() {
     return(
@@ -6,17 +8,37 @@ export function Hero() {
          style={{height: `${SECTION_HEIGHTS.like}vh`}}>
             <div className="w-full max-w-xl card">
                 <h1>
-                    Olá! <span className="span-highlight">Chamo-me Henrique!</span>
+                    Olá! <span>Chamo-me Henrique!</span>
                 </h1>
 
-                <p className="subtitle text-3xl my-2">
-                    Web Developer
+                <p className="subtitle-principal text-text2">
+                    Frontend Developer
                 </p>
 
-                <p className="subtitle text-lg">
-                    Frontend / FullStack
+                <p className="subtitle text-lg text-text2">
+                    Next.js · TypeScript · React
                 </p>
+
+                <div className="mt-10 flex flex-wrap gap-4">
+                    <button
+                        onClick={() => scrollToSection('projects')}
+                        className="cursor-pointer rounded-lg bg-highlight px-5 py-2.5 font-texts text-base font-bold text-background transition hover:brightness-110"
+                    >
+                        Ver projetos
+                    </button>
+
+                    <a
+                        href="https://github.com/correia-henrique16/portfolio-3d/releases/download/cv-latest/CV_Henrique_Correia.pdf"
+                        download
+                        target="_blank"
+                        className="rounded-lg border border-highlight px-5 py-2.5 font-texts text-base font-bold text-highlight transition hover:bg-highlight/10"
+                    >
+                        CV ↓
+                    </a>
+                </div>
             </div>
+
+            <ScrollHint />
         </section>
     )
 }

@@ -10,7 +10,7 @@ type ContactLink = {
 const social: ContactLink[] = [
   { label: "GitHub", href: "https://github.com/correia-henrique16", kind: "external" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/henrique-correia-a0633a313/", kind: "external" },
-  { label: "CV", href: "/cv-henrique.pdf", kind: "download" },
+  { label: "CV", href: "https://github.com/correia-henrique16/portfolio-3d/releases/download/cv-latest/CV_Henrique_Correia.pdf", kind: "download" },
 ];
 
 export function Contacts() {
@@ -20,29 +20,29 @@ export function Contacts() {
         className="w-full max-w-6xl mx-auto px-6 md:px-12 pt-24 pb-16 border-t border-text2/20 font-texts"
         >
             <h2 className="font-titles text-2xl sm:text-3xl uppercase text-text1 mb-12">
-                Contac<span className="text-highlight">tos</span>
+                Contac<span>tos</span>
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 items-start">
                 {/* Email */}
                 <div className="flex flex-col gap-6">
                 <div>
-                    <span className="block text-[11px] font-semibold uppercase tracking-widest text-text2 mb-2">
-                    Email
+                    <span className="block text-sm font-semibold uppercase tracking-widest text-text2 mb-2">
+                        Email
                     </span>
 
                     <a
                     href="mailto:correiahenrique8@gmail.com"
-                    className="text-sm sm:text-base text-text1 hover:text-highlight transition-colors"
+                    className="text-base sm:text-lg text-text1 hover:text-highlight transition-colors"
                     >
-                    correiahenrique8@gmail.com
+                        correiahenrique8@gmail.com
                     </a>
                 </div>
                 </div>
 
                 {/* Social + CV */}
                 <div>
-                <span className="block text-[11px] font-semibold uppercase tracking-widest text-text2 mb-3">
+                <span className="block text-sm font-semibold uppercase tracking-widest text-text2 mb-3">
                     Social
                 </span>
 
@@ -51,7 +51,7 @@ export function Contacts() {
                     <li key={label}>
                         <a
                         href={href}
-                        target={kind === "external" ? "_blank" : undefined}
+                        target = "_blank"
                         rel={kind === "external" ? "noreferrer" : undefined}
                         download={kind === "download" ? true : undefined}
                         className="group inline-flex items-center gap-2 text-lg font-medium text-text1 hover:text-highlight transition-colors"

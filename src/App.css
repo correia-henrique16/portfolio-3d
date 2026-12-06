@@ -53,6 +53,10 @@
         @apply text-highlight
     }
 
+    .subtitle-principal {
+        @apply text-text1 text-3xl mt-7 mb-2 font-bold
+    }
+
     .subtitle {
         @apply text-text2
     }
