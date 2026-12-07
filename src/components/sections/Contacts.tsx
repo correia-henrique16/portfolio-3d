@@ -17,7 +17,7 @@ export function Contacts() {
     return (
         <section
         id="contacts"
-        className="w-full max-w-6xl mx-auto px-6 md:px-12 pt-24 pb-16 border-t border-text2/20 font-texts"
+        className="w-full max-w-6xl mx-auto px-6 md:px-12 pt-24 pb-16 border-t border-text2/20 font-texts pointer-events-auto"
         >
             <h2 className="font-titles text-2xl sm:text-3xl uppercase text-text1 mb-12">
                 Contac<span>tos</span>

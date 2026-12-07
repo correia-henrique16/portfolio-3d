@@ -57,8 +57,8 @@ export default function Avatar({ref}: AvatarProps) {
         }
 
         // Calcula a página atual (0 = Pág 1, 1 = Pág 2, 2 = Pág 3...)
-        const totalPages = scroll.el.clientHeight > 0 ? scroll.el.scrollHeight / scroll.el.clientHeight : 1
-        const currentPage = scroll.offset * (totalPages - 1)
+        const h = scroll.el.clientHeight
+        const currentPage = h > 0 ? scroll.el.scrollTop / h : 0
 
         if (currentPage <= 0.8) {
             // Pág 1 (0 -> 1): Hero

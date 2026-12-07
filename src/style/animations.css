@@ -42,9 +42,11 @@
 }
 
 
-#about, #techs {
+#about, #techs, #projects {
   visibility: hidden;
+  opacity: 0;
 }
+
 
 /* ==========================================================================
    HERO

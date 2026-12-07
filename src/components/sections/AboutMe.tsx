@@ -2,7 +2,7 @@ import { SECTION_HEIGHTS } from "../../config/scrollConfig"
 
 export function AboutMe() {
     return(
-        <section id="about" className="section-base section-split max-w-full fixed inset-0"
+        <section id="about" className="section-base section-split max-w-full fixed inset-0 pointer-events-auto"
          style={{height: `${SECTION_HEIGHTS.floating}vh`}}>
 
             <div className="w-full md:max-w-sm text-right">

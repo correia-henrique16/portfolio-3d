@@ -3,7 +3,7 @@ import ProjectCard from "../utils/ProjectCard"
 
 export default function Projects() {
     return(
-        <section id="projects" className="w-full mx-auto h-screen flex flex-col justify-center px-6 md:px-12 pt-24">
+        <section id="projects" className="w-full mx-auto h-screen flex flex-col justify-center px-6 md:px-12 pt-24 pointer-events-auto">
             <h2 className="text-center mb-12 md:mb-16">
                 Proje<span>tos</span>
             </h2>

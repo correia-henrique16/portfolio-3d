@@ -6,7 +6,7 @@ import { Hero } from './components/sections/Hero'
 import { AboutMe } from './components/sections/AboutMe'
 import { Techs } from './components/sections/Techs'
 import Projects from './components/sections/Projects'
-import { getPageFactor, SECTIONS } from './config/constant'
+import { getPageFactor, SECTIONS, T_PROJECTS_IN } from './config/constant'
 import { Navbar } from './components/sections/NavBar'
 import { ScrollBridge } from './components/utils/ScrollBridge'
 import { Sidebar } from './components/sections/SideBar'
@@ -19,7 +19,7 @@ function App() {
   const ready = useAppReady()
   const factor = getPageFactor()
 
-  const SPACER_VH = 3 * factor * 100
+  const SPACER_VH = T_PROJECTS_IN * factor * 100
 
   useIntroAnimation(ready)
 
@@ -30,7 +30,7 @@ function App() {
       <Navbar />
       <Sidebar />
 
-      <div className="fixed inset-0 z-10 pointer-events-none">
+      <div id="overlay" className="fixed inset-0 z-10 pointer-events-none">
         <Hero />
         <AboutMe />
         <Techs />
