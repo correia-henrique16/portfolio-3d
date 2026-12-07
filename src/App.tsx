@@ -17,6 +17,9 @@ import { useIntroAnimation } from './hooks/animations/useIntroAnimation'
 
 function App() {
   const ready = useAppReady()
+  const factor = getPageFactor()
+
+  const SPACER_VH = 3 * factor * 100
 
   useIntroAnimation(ready)
 
@@ -26,22 +29,26 @@ function App() {
 
       <Navbar />
       <Sidebar />
+
+      <div className="fixed inset-0 z-10 pointer-events-none">
+        <Hero />
+        <AboutMe />
+        <Techs />
+      </div>
       <Canvas camera={{
         fov: 64,
         position: [0, 0, 5]
       }}
       >
 
-        <ScrollControls pages={SECTIONS * getPageFactor()} damping={0.2}>
+        <ScrollControls pages={SECTIONS * factor} damping={0.2}>
           <ScrollBridge />
           <Experience />
 
           <Scroll html>
 
             <div className='w-screen'>
-              <Hero/>
-              <AboutMe />
-              <Techs />
+              <div style={{ height: `${SPACER_VH}vh` }} aria-hidden="true" />
 
               <Projects />
               <Contacts />

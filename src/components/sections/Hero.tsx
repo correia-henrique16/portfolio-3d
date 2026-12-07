@@ -6,7 +6,7 @@ export function Hero() {
 
 
     return(
-        <section id="hero" className="section-base section-right"
+        <section id="hero" className="section-base section-right fixed inset-0"
          style={{height: `${SECTION_HEIGHTS.like}vh`}}>
             <div className="hero-card w-full max-w-xl card">
                 <h1 className="hero-item">

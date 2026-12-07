@@ -99,6 +99,36 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
             y: 2,
         }, 3)
 
+
+        // MOSTRAR AS SECTIONS
+        const showFixedSection = (
+            tl: gsap.core.Timeline,
+            selector: string,
+            inAt: number,
+            outAt: number
+            ) => {
+            tl.fromTo(
+                selector,
+                { autoAlpha: 0, y: 30 },
+                { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" },
+                inAt
+            ).to(
+                selector,
+                { autoAlpha: 0, y: -30, duration: 0.35, ease: "power2.in" },
+                outAt
+            )
+        }
+
+        timeLine.current.to(
+            "#hero",
+            { autoAlpha: 0, y: -30, duration: 0.35, ease: "power2.in" },
+            0.35
+        )
+
+        showFixedSection(timeLine.current, "#about", 0.75, 1.45)
+
+        showFixedSection(timeLine.current, "#techs", 1.85, 2.85)
+
         return () => {
             timeLine.current?.kill()
         }

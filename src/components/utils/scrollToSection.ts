@@ -1,16 +1,29 @@
 import { scrollState } from "./ScrollBridge"
+import { getPageFactor } from "../../config/constant"
 
-export const scrollToSection = (id: string) => {
-    const target = document.getElementById(id)
-    if (!scrollState || !target) return
+// Tempos exatos onde cada secção fixa está 100% visível
+const FIXED_SECTION_TIMES: Record<string, number> = {
+  hero: 0,
+  about: 1.15,
+  techs: 2.3,
+}
 
-    const { el, pages } = scrollState
+export function scrollToSection(id: string) {
+  if (!scrollState?.el) return
 
-    // posição pretendida dentro do HTML (secção centrada no ecrã)
-    const wanted = target.offsetTop + target.offsetHeight / 2 - el.clientHeight / 2
+  const el = scrollState.el
+  const factor = getPageFactor()
 
-    // converte para scroll real, desfazendo o fator (pages - 1) / pages
-    const top = (wanted * pages) / (pages - 1)
+  // Se for uma das secções fixas, salta para o tempo correspondente na timeline
+  if (id in FIXED_SECTION_TIMES) {
+    const targetTop = FIXED_SECTION_TIMES[id] * el.clientHeight * factor
+    el.scrollTo({ top: targetTop, behavior: "smooth" })
+    return
+  }
 
-    el.scrollTo({ top, behavior: 'smooth' })
+  // Se for Projects ou Contacts (dentro do <Scroll html>), usa a posição real no DOM
+  const target = document.getElementById(id)
+  if (target) {
+    el.scrollTo({ top: target.offsetTop, behavior: "smooth" })
+  }
 }
