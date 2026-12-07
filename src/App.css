@@ -85,4 +85,8 @@
         @apply font-semibold text-lg
     }
 
+    .loading-number {
+        @apply text-9xl font-bold leading-none tabular-nums
+    }
+
 }

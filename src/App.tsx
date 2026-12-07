@@ -11,11 +11,16 @@ import { Navbar } from './components/sections/NavBar'
 import { ScrollBridge } from './components/utils/ScrollBridge'
 import { Sidebar } from './components/sections/SideBar'
 import { Contacts } from './components/sections/Contacts'
+import { Loading } from './components/utils/Loading'
+import { useAppReady } from './hooks/useAppReady'
 
 function App() {
-  
+  const ready = useAppReady()
+
   return (
     <div className='h-screen w-screen'>
+      <Loading ready={ready}/>
+
       <Navbar />
       <Sidebar />
       <Canvas camera={{
