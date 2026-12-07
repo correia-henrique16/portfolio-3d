@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber'
-import './App.css'
+import './style/App.css'
 import Experience from './components/3d/Experience'
 import { Scroll, ScrollControls } from '@react-three/drei'
 import { Hero } from './components/sections/Hero'
@@ -13,9 +13,12 @@ import { Sidebar } from './components/sections/SideBar'
 import { Contacts } from './components/sections/Contacts'
 import { Loading } from './components/utils/Loading'
 import { useAppReady } from './hooks/useAppReady'
+import { useIntroAnimation } from './hooks/animations/useIntroAnimation'
 
 function App() {
   const ready = useAppReady()
+
+  useIntroAnimation(ready)
 
   return (
     <div className='h-screen w-screen'>
@@ -36,7 +39,7 @@ function App() {
           <Scroll html>
 
             <div className='w-screen'>
-              <Hero />
+              <Hero/>
               <AboutMe />
               <Techs />
 

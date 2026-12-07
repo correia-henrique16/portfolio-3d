@@ -14,9 +14,8 @@ export function Loading({ ready }: { ready: boolean }) {
       onTransitionEnd={(e) => {
         if (e.target === e.currentTarget && e.propertyName === 'transform') setGone(true)
       }}
-      className={`fixed inset-0 z-50 flex flex-col justify-between bg-background p-8 md:p-16
-        transition-transform duration-700 ease-in-out
-        ${ready ? '-translate-y-full' : 'translate-y-0'}`}
+      className={`curtain-panel flex flex-col justify-between bg-background p-8 md:p-16
+        ${ready ? 'curtain-open' : 'curtain-closed'}`}
     >
       <p className="text-sm uppercase tracking-widest text-text2">
         Henrique Correia · Portfólio
@@ -28,13 +27,13 @@ export function Loading({ ready }: { ready: boolean }) {
         </p>
         <div className="mt-6 h-1 w-full overflow-hidden rounded bg-text2/20">
           <div
-            className="h-full bg-highlight transition-[width] duration-300 ease-out"
+            className="progress-bar-fill"
             style={{ width: `${value}%` }}
           />
         </div>
       </div>
 
-      <p className="text-sm text-text2">A carregar…</p>
+      <p className="text-sm text-text2 animate-pulse-slow">A carregar…</p>
     </div>
   )
 }

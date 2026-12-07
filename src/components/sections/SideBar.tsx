@@ -15,7 +15,7 @@ export function Sidebar() {
     const hidden = useSectionInView('projects')
     
     return (
-        <aside className={`fixed bottom-0 left-0 z-10 flex flex-col items-center gap-6 px-6 pb-8 transition-all duration-300 ${
+        <aside className={`sidebar-item ${
             hidden ? 'pointer-events-none -translate-x-full opacity-0' : ''
         }`}>
             

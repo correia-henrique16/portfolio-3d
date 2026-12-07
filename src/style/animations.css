@@ -1,0 +1,51 @@
+@theme {
+  --animate-curtain-up: curtain-up 0.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  --animate-pulse-slow: pulse-slow 2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   LOADING
+   ========================================================================== */
+
+@keyframes curtain-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@utility curtain-panel {
+  @apply fixed inset-0 z-50 transition-transform duration-700 ease-in-out;
+}
+
+@utility curtain-open {
+  @apply -translate-y-full;
+}
+
+@utility curtain-closed {
+  @apply translate-y-0;
+}
+
+@utility progress-bar-fill {
+  @apply h-full bg-highlight transition-[width] duration-300 ease-out;
+}
+
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+
+.hero-card, .hero-item, .hero-hint, .sidebar-item {
+  visibility: hidden;
+}

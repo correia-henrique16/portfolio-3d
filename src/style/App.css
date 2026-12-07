@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./index.css";
+@import "./animations.css";
 
 @layer components {
     .section-base {
@@ -51,6 +52,10 @@
 
     span{
         @apply text-highlight
+    }
+
+    .sidebar-item {
+        @apply fixed bottom-0 left-0 z-10 flex flex-col items-center gap-6 px-6 pb-8 transition-all duration-300
     }
 
     .subtitle-principal {
