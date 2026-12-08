@@ -1,6 +1,7 @@
 import { useScroll } from '@react-three/drei'
 import { useEffect } from 'react'
 import { SECTIONS } from '../../config/constant'
+import { usePortalRevealAnimations } from '../../hooks/animations/usePortalRevealAnimations'
 
 // live binding: quem importar vê sempre o valor atual
 export let scrollState: ReturnType<typeof useScroll> | null = null
@@ -12,6 +13,7 @@ interface ScrollBridgeProps {
 
 export function ScrollBridge({ content, factor }: ScrollBridgeProps) {
     const scroll = useScroll()
+    usePortalRevealAnimations(scroll, content)
     // Drei's runtime scroll ref is not included in its public type.
     const scrollPosition = scroll as ReturnType<typeof useScroll> & {
         scroll: { current: number }

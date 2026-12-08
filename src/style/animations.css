@@ -42,11 +42,11 @@
 }
 
 
+/* FIXED SECTIONS — ABOUT AND TECHS */
 #about, #techs {
   visibility: hidden;
   opacity: 0;
 }
-
 
 /* ==========================================================================
    HERO
@@ -54,4 +54,39 @@
 
 .hero-card, .hero-item, .hero-hint, .sidebar-item {
   visibility: hidden;
+}
+
+/* ABOUT — characters revealed by the scroll timeline */
+.about-letter {
+  color: inherit;
+  opacity: 0;
+}
+
+/* TECHS — skill badges revealed in a fast stagger */
+.tech-skill-reveal {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* PROJECTS — each card reveals on entry and reverses on return */
+.projects-reveal-motion {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* CONTACTS — content reveals on entry and reverses on return */
+.contacts-reveal-motion {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-letter,
+  .tech-skill-reveal,
+  .projects-reveal-motion,
+  .contacts-reveal-motion {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
 }

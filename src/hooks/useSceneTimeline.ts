@@ -103,6 +103,21 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
         }, 3)
 
 
+        const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+
+        // ABOUT AND TECHS — add subtle depth when leaving each section.
+        const sectionExit: gsap.TweenVars = {
+            autoAlpha: 0,
+            y: -30,
+            duration: 0.35,
+            ease: "power2.in",
+            ...(prefersReducedMotion
+                ? {}
+                : { scale: 0.97, filter: "blur(6px)" }),
+        }
+
         // MOSTRAR AS SECTIONS
         const showFixedSection = (
             tl: gsap.core.Timeline,
@@ -117,7 +132,7 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
                 inAt
             ).to(
                 selector,
-                { autoAlpha: 0, y: -30, duration: 0.35, ease: "power2.in" },
+                sectionExit,
                 outAt
             )
         }
@@ -130,7 +145,44 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
 
         showFixedSection(timeLine.current, "#about", 0.75, 1.45)
 
+        // ABOUT — revela as letras ao longo do progresso da secção
+        const aboutLetters = gsap.utils.toArray<HTMLElement>("#about .about-letter")
+        if (prefersReducedMotion) {
+            gsap.set(aboutLetters, { opacity: 1 })
+        } else {
+            timeLine.current.fromTo(
+                aboutLetters,
+                { opacity: 0 },
+                {
+                    opacity: 1,
+                    duration: 0.001,
+                    stagger: 0.0008,
+                    ease: "none",
+                },
+                0.8
+            )
+        }
+
         showFixedSection(timeLine.current, "#techs", 1.85, 2.85)
+
+        // TECHS — revela cada competência rapidamente
+        const techItems = gsap.utils.toArray<HTMLElement>("#techs .tech-skill-reveal")
+        if (prefersReducedMotion) {
+            gsap.set(techItems, { clearProps: "all" })
+        } else {
+            timeLine.current.fromTo(
+                techItems,
+                { autoAlpha: 0, y: 12 },
+                {
+                    autoAlpha: 1,
+                    y: 0,
+                    duration: 0.06,
+                    stagger: 0.025,
+                    ease: "power2.out",
+                },
+                1.95
+            )
+        }
 
         return () => {
             timeLine.current?.kill()

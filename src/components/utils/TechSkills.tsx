@@ -17,7 +17,7 @@ export default function TechSkills({title, skills}: TechInterface) {
 
             <div className="flex flex-wrap gap-5 justify-center">
                 {skills.map((skill) => (
-                <div key={skill.name} className="skill-card group">
+                <div key={skill.name} className="skill-card group tech-skill-reveal">
 
                     <div className="skill-badge">
                         <img src={skill.icon} alt={skill.name} className="w-7 h-7 object-contain"
