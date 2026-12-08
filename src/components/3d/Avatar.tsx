@@ -2,6 +2,7 @@ import * as THREE from "three"
 import { useAnimations, useGLTF, useScroll } from "@react-three/drei"
 import { useEffect, useRef } from "react"
 import { useFrame } from "@react-three/fiber"
+import { getPageFactor } from "../../config/constant"
 
 interface AvatarProps{
     ref: React.Ref<THREE.Group>
@@ -58,7 +59,8 @@ export default function Avatar({ref}: AvatarProps) {
 
         // Calcula a página atual (0 = Pág 1, 1 = Pág 2, 2 = Pág 3...)
         const h = scroll.el.clientHeight
-        const currentPage = h > 0 ? scroll.el.scrollTop / h : 0
+        const factor = getPageFactor()
+        const currentPage = h > 0 ? scroll.el.scrollTop / (h * factor) : 0
 
         if (currentPage <= 0.8) {
             // Pág 1 (0 -> 1): Hero

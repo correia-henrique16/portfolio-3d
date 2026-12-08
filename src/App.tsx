@@ -1,3 +1,4 @@
+import { Suspense, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import './style/App.css'
 import Experience from './components/3d/Experience'
@@ -17,9 +18,16 @@ import { useIntroAnimation } from './hooks/animations/useIntroAnimation'
 
 function App() {
   const ready = useAppReady()
-  const factor = getPageFactor()
+  const [factor, setFactor] = useState(getPageFactor)
+  const [scrollContent, setScrollContent] = useState<HTMLDivElement | null>(null)
 
-  const SPACER_VH = T_PROJECTS_IN * factor * 100
+  useEffect(() => {
+    const updateFactor = () => setFactor(getPageFactor())
+    window.addEventListener('resize', updateFactor)
+    return () => window.removeEventListener('resize', updateFactor)
+  }, [])
+
+  const SPACER_VH = (T_PROJECTS_IN + (factor > 1 ? 0.5 : 0)) * factor * 100
 
   useIntroAnimation(ready)
 
@@ -41,13 +49,15 @@ function App() {
       }}
       >
 
-        <ScrollControls pages={SECTIONS * factor} damping={0.2}>
-          <ScrollBridge />
-          <Experience />
+        <ScrollControls pages={SECTIONS} damping={0.2}>
+          <ScrollBridge content={scrollContent} factor={factor} />
+          <Suspense fallback={null}>
+            <Experience />
+          </Suspense>
 
           <Scroll html>
 
-            <div className='w-screen'>
+            <div ref={setScrollContent} className='w-screen'>
               <div style={{ height: `${SPACER_VH}vh` }} aria-hidden="true" />
 
               <Projects />

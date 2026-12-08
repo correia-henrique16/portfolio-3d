@@ -24,6 +24,11 @@ export function scrollToSection(id: string) {
   // Se for Projects ou Contacts (dentro do <Scroll html>), usa a posição real no DOM
   const target = document.getElementById(id)
   if (target) {
-    el.scrollTo({ top: target.offsetTop, behavior: "smooth" })
+    const scrollRange = el.scrollHeight - el.clientHeight
+    const contentRange = el.clientHeight * (scrollState.pages - 1)
+    const targetTop = contentRange > 0
+      ? target.offsetTop * scrollRange / contentRange
+      : target.offsetTop
+    el.scrollTo({ top: targetTop, behavior: "smooth" })
   }
 }

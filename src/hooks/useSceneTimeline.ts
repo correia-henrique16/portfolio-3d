@@ -3,7 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber"
 import { type RefObject, useLayoutEffect, useRef } from "react"
 import gsap from "gsap"
 import * as THREE from "three"
-import { getPageFactor, T_PROJECTS_IN } from "../config/constant"
+import { getPageFactor } from "../config/constant"
 
 interface SceneRefs {
     avatarRef: RefObject<THREE.Group | null>
@@ -16,9 +16,6 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
 
     const scroll = useScroll()
     const { camera } = useThree()
-
-    const projectsEl = useRef<Element | null>(null)
-    const projectsShown = useRef(false)
 
     
 
@@ -55,19 +52,6 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
             workspaceRef.current.visible = nextScale > 0.005
         }
 
-        if (!projectsEl.current) projectsEl.current = document.querySelector("#projects")
-        if (projectsEl.current) {
-            const shouldShow = smoothOffset.current >= T_PROJECTS_IN
-            if (shouldShow !== projectsShown.current) {
-                projectsShown.current = shouldShow
-                gsap.to(projectsEl.current, {
-                    autoAlpha: shouldShow ? 1 : 0,
-                    duration: 0.6,
-                    ease: "power2.out",
-                    overwrite: true,
-                })
-            }
-        }
     })
 
     // Timeline
@@ -148,24 +132,7 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
 
         showFixedSection(timeLine.current, "#techs", 1.85, 2.85)
 
-        timeLine.current.fromTo(
-            "#projects",
-            { autoAlpha: 0 },
-            { autoAlpha: 1, duration: 0.12, ease: "power2.out" },
-            T_PROJECTS_IN
-        )
-
-        const overlay = document.querySelector<HTMLElement>("#overlay")
-        const onWheel = (e: WheelEvent) => {
-            if (e.ctrlKey) return // Ctrl+roda = zoom do browser
-            scroll.el.scrollTop += e.deltaY
-        }
-        overlay?.addEventListener("wheel", onWheel, { passive: true })
-
         return () => {
-            overlay?.removeEventListener("wheel", onWheel)
-            projectsEl.current = null
-            projectsShown.current = false
             timeLine.current?.kill()
         }
     }, [avatarRef, workspaceRef, camera])

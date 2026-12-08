@@ -42,7 +42,7 @@
 }
 
 
-#about, #techs, #projects {
+#about, #techs {
   visibility: hidden;
   opacity: 0;
 }
