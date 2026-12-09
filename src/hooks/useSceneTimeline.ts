@@ -8,9 +8,10 @@ import { getPageFactor } from "../config/constant"
 interface SceneRefs {
     avatarRef: RefObject<THREE.Group | null>
     workspaceRef: RefObject<THREE.Group | null>
+    isMobile: boolean
 }
 
-export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
+export function useSceneTimeline({ avatarRef, workspaceRef, isMobile }: SceneRefs) {
     const timeLine = useRef<gsap.core.Timeline>(null)
     const smoothOffset = useRef(0)
 
@@ -28,7 +29,7 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
 
         const maxT = timeLine.current.duration()
         const rawPage = h > 0
-            ? Math.min(scroll.el.scrollTop / (h * factor), maxT)
+            ? THREE.MathUtils.clamp(scroll.el.scrollTop / (h * factor), 0, maxT)
             : 0
 
         smoothOffset.current = THREE.MathUtils.damp(smoothOffset.current, rawPage, 6, delta)
@@ -38,18 +39,7 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
         if (workspaceRef?.current && avatarRef.current) {
             workspaceRef.current.position.copy(avatarRef.current.position)
             workspaceRef.current.rotation.copy(avatarRef.current.rotation)
-
-            const targetScale = rawPage > 2 ? 1 : 0
-
-            const nextScale = THREE.MathUtils.damp(
-                workspaceRef.current.scale.x,
-                targetScale,
-                4,
-                delta
-            )
-
-            workspaceRef.current.scale.setScalar(nextScale)
-            workspaceRef.current.visible = nextScale > 0.005
+            workspaceRef.current.visible = workspaceRef.current.scale.x > 0.005
         }
 
     })
@@ -59,48 +49,98 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
         if (!avatarRef.current) return
 
         timeLine.current = gsap.timeline({paused: true})
-        avatarRef.current.position.set(-0.5, -0.8, 0);
-        avatarRef.current.rotation.set(0, Math.PI / 8 , 0)
-        camera.position.set(0, 0.6, 1.1)
-        
-        // da hero para o sobre mim
-        timeLine.current.to( avatarRef.current.position, {
-            duration: 0.75,
-            x: 0
-        }, 0.25)
+        avatarRef.current.position.set(isMobile ? 0 : -0.5, isMobile ? 0 : -0.8, 0);
+        avatarRef.current.rotation.set(0, isMobile ? 0 : Math.PI / 8, 0)
+        avatarRef.current.scale.setScalar(1)
+        camera.position.set(0, isMobile ? 0.1 : 0.6, isMobile ? 1.8 : 1.1)
 
-        timeLine.current.to( avatarRef.current.rotation, {
-            duration: 0.75,
-            y: 0
-        }, 0.25)
+        if (isMobile) {
+            avatarRef.current.updateWorldMatrix(true, true)
+            const avatarBounds = new THREE.Box3().setFromObject(avatarRef.current)
+            const avatarCenter = avatarBounds.getCenter(new THREE.Vector3())
+            avatarRef.current.position.x -= avatarCenter.x
+            avatarRef.current.position.y -= avatarCenter.y
+            avatarRef.current.rotation.set(Math.PI / 15, 0, 0)
 
-        timeLine.current.to( camera.position, {
-            duration: 0.75,
-            y: 0.2,
-            z: 2.5
-        }, 0.25 )
+            timeLine.current.to(avatarRef.current.rotation, {
+                duration: 0.5,
+                y: Math.PI / 4,
+                x: 0
+            }, 1.5)
 
-        // sobre mim para tecnologias
-        timeLine.current.to( avatarRef.current.rotation, {
-            duration: 0.5,
-            y: Math.PI / 4
-        }, 1.5)
+            timeLine.current.to(avatarRef.current.position, {
+                duration: 0.5,
+                x: -0.4
+            }, 1.5)
 
-        timeLine.current.to( avatarRef.current.position, {
-            duration: 0.5,
-            x: -0.5
-        }, 1.5)
+            timeLine.current.to(camera.position, {
+                duration: 0.5,
+                z: 3.2
+            }, 1)
 
-        timeLine.current.to( camera.position, {
-            duration: 0.5,
-            y: -0.15,
-            z: 3
-        }, 1.5 )
-        
-        timeLine.current.to(avatarRef.current.position, {
-            duration: 1,
-            y: 2,
-        }, 3)
+            timeLine.current.to(avatarRef.current.scale, {
+                duration: 0.35,
+                x: 0,
+                y: 0,
+                z: 0
+            }, 3)
+        } else {
+            // da hero para o sobre mim
+            timeLine.current.to( avatarRef.current.position, {
+                duration: 0.75,
+                x: 0
+            }, 0.25)
+
+            timeLine.current.to( avatarRef.current.rotation, {
+                duration: 0.75,
+                y: 0
+            }, 0.25)
+
+            timeLine.current.to( camera.position, {
+                duration: 0.75,
+                y: 0.2,
+                z: 2.5
+            }, 0.25 )
+
+            // sobre mim para tecnologias
+            timeLine.current.to( avatarRef.current.rotation, {
+                duration: 0.5,
+                y: Math.PI / 4
+            }, 1.5)
+
+            timeLine.current.to( avatarRef.current.position, {
+                duration: 0.5,
+                x: -0.5
+            }, 1.5)
+
+            timeLine.current.to( camera.position, {
+                duration: 0.5,
+                y: -0.15,
+                z: 3
+            }, 1.5 )
+
+            timeLine.current.to(avatarRef.current.position, {
+                duration: 1,
+                y: 2,
+            }, 3)
+        }
+
+        if (workspaceRef.current) {
+            workspaceRef.current.scale.setScalar(0)
+            timeLine.current.to(workspaceRef.current.scale, {
+                duration: 0.3,
+                x: 1,
+                y: 1,
+                z: 1,
+                ease: "power2.out",
+            }, 2)
+            timeLine.current.to(workspaceRef.current.scale, {
+                duration: 0.35,
+                x: 0,
+                y: 0,
+                z: 0,
+            }, 3)
+        }
 
 
         const prefersReducedMotion = window.matchMedia(
@@ -137,9 +177,16 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
             )
         }
 
-        timeLine.current.to(
+        timeLine.current.fromTo(
             "#hero",
-            { autoAlpha: 0, y: -30, duration: 0.35, ease: "power2.in" },
+            { autoAlpha: 1, y: 0 },
+            {
+                autoAlpha: 0,
+                y: -30,
+                duration: 0.35,
+                ease: "power2.in",
+                immediateRender: false,
+            },
             0.35
         )
 
@@ -184,8 +231,18 @@ export function useSceneTimeline({ avatarRef, workspaceRef }: SceneRefs) {
             )
         }
 
+        const viewportHeight = scroll.el.clientHeight
+        const currentPage = viewportHeight > 0
+            ? scroll.el.scrollTop / (viewportHeight * getPageFactor())
+            : 0
+        smoothOffset.current = THREE.MathUtils.clamp(
+            currentPage,
+            0,
+            timeLine.current.duration()
+        )
+
         return () => {
             timeLine.current?.kill()
         }
-    }, [avatarRef, workspaceRef, camera])
+    }, [avatarRef, workspaceRef, camera, isMobile, scroll])
 }

@@ -52,7 +52,7 @@ function App() {
         <ScrollControls pages={SECTIONS} damping={0.2}>
           <ScrollBridge content={scrollContent} factor={factor} />
           <Suspense fallback={null}>
-            <Experience />
+            <Experience isMobile={factor > 1} />
           </Suspense>
 
           <Scroll html>

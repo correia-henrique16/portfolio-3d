@@ -1,0 +1,254 @@
+@media (max-width: 767px) {
+  #root > div {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .mobile-nav {
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 0.7rem;
+    overflow-x: auto;
+    padding: max(0.55rem, env(safe-area-inset-top)) 0.35rem 0.55rem;
+    scrollbar-width: none;
+  }
+
+  .mobile-nav button {
+    flex: 0 0 auto;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.05rem;
+    font-size: clamp(0.68rem, 3.3vw, 0.8rem);
+    white-space: nowrap;
+  }
+
+  .sidebar-item {
+    left: 50%;
+    bottom: max(0.5rem, env(safe-area-inset-bottom));
+    flex-direction: row;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    max-width: calc(100vw - 1rem);
+    padding: 0.35rem 0.5rem;
+    border: 1px solid rgb(34 197 94 / 20%);
+    border-radius: 9999px;
+    background: rgb(26 26 26 / 88%);
+    backdrop-filter: blur(8px);
+    transform: translateX(-50%);
+  }
+
+  .sidebar-item.-translate-x-full {
+    transform: translateX(calc(-50% - 100vw));
+  }
+
+  .sidebar-item svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .sidebar-item a {
+    display: flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-item svg {
+    flex: 0 0 auto;
+  }
+
+  #hero,
+  #about,
+  #techs {
+    box-sizing: border-box;
+    height: 100vh !important;
+    height: 100svh !important;
+  }
+
+  #hero {
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  #hero .hero-card {
+    max-width: 34rem;
+    background-color: rgb(24 24 27 / 88%);
+    text-align: center;
+    margin-bottom: 25%;
+  }
+
+  #hero h1 {
+    font-size: clamp(1.1rem, 5vw, 1.4rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  #hero .subtitle-principal {
+    margin-top: 0.85rem;
+    font-size: clamp(0.95rem, 4vw, 1.1rem);
+  }
+
+  #hero .subtitle {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  #hero .hero-item.mt-10 {
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+  }
+
+  #hero .hero-item.mt-10 > * {
+    min-height: 2.75rem;
+  }
+
+  .hero-hint {
+    top: auto;
+    bottom: 4.65rem;
+  }
+
+  #about,
+  #techs {
+    justify-content: center;
+    gap: clamp(0.6rem, 2svh, 1rem);
+    padding: calc(4.5rem + env(safe-area-inset-top)) 1rem calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
+  #about > div:first-child,
+  #techs > div:first-child {
+    text-align: center;
+  }
+
+  #about h2,
+  #techs h2 {
+    font-size: clamp(1.05rem, 4.8vw, 1.35rem);
+    line-height: 1.5;
+  }
+
+  #about .card,
+  #techs .card {
+    width: 100%;
+    max-width: 34rem;
+    padding: clamp(0.75rem, 3vw, 1rem);
+    background-color: rgb(24 24 27 / 78%);
+    backdrop-filter: blur(8px);
+  }
+
+  #about .card p {
+    margin-block: 0.55rem;
+    font-size: clamp(0.76rem, 3.5vw, 0.88rem);
+    line-height: 1.5;
+  }
+
+  #techs .card > div {
+    margin: 0.3rem;
+  }
+
+  #techs .h3-techs {
+    margin-bottom: 0.4rem;
+    font-size: 0.82rem;
+  }
+
+  #techs .card .flex.flex-wrap {
+    column-gap: 0.65rem;
+    row-gap: 0.45rem;
+  }
+
+  #techs .skill-card {
+    gap: 0.3rem;
+  }
+
+  #techs .skill-badge {
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: 0.65rem;
+  }
+
+  #techs .span-skills {
+    font-size: 0.7rem;
+  }
+
+  #projects {
+    justify-content: flex-start;
+    padding: 5rem 1rem 3rem;
+  }
+
+  #projects h2,
+  #contacts h2 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
+    line-height: 1.5;
+  }
+
+  #projects .grid {
+    gap: 1rem;
+  }
+
+  #projects .group {
+    padding: 1rem;
+  }
+
+  #projects .group > div:first-child > div:first-child {
+    height: 10rem;
+  }
+
+  #projects .group .grid {
+    min-height: 0;
+    gap: 0.6rem;
+  }
+
+  #projects .group .grid > div > div {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  #projects .project-tech {
+    font-size: 0.65rem;
+  }
+
+  #contacts {
+    padding: 3rem 1rem max(4.5rem, env(safe-area-inset-bottom));
+  }
+
+  #contacts .grid {
+    gap: 1.5rem;
+  }
+
+  #contacts a {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 650px) {
+  #about,
+  #techs {
+    gap: 0.45rem;
+    padding-top: 4rem;
+    padding-bottom: 4.4rem;
+  }
+
+  #about .card {
+    padding: 0.6rem 0.8rem;
+  }
+
+  #about .card p {
+    margin-block: 0.35rem;
+    font-size: 0.74rem;
+    line-height: 1.4;
+  }
+
+  #techs .card {
+    padding: 0.55rem;
+  }
+
+  #techs .skill-badge {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  #techs .card .flex.flex-wrap {
+    column-gap: 0.5rem;
+    row-gap: 0.3rem;
+  }
+}

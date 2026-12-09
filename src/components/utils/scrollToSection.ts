@@ -4,7 +4,7 @@ import { getPageFactor } from "../../config/constant"
 // Tempos exatos onde cada secção fixa está 100% visível
 const FIXED_SECTION_TIMES: Record<string, number> = {
   hero: 0,
-  about: 1.15,
+  about: 1.3,
   techs: 2.3,
 }
 

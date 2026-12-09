@@ -5,11 +5,15 @@ import { useSceneTimeline } from "../../hooks/useSceneTimeline";
 import Workspace from "./Workspace";
 
 
-export default function Experience() {
+interface ExperienceProps {
+    isMobile: boolean
+}
+
+export default function Experience({ isMobile }: ExperienceProps) {
     const avatarRef = useRef<THREE.Group>(null);
     const workspaceRef = useRef<THREE.Group>(null)
     
-    useSceneTimeline({ avatarRef, workspaceRef })
+    useSceneTimeline({ avatarRef, workspaceRef, isMobile })
 
     return(
         <>  
