@@ -1,28 +1,40 @@
+import ReactLogo from "@/assets/skills/react.svg";
+import NextLogo from "@/assets/skills/nextjs.svg";
+import TypeScriptLogo from "@/assets/skills/typeScript.svg";
+import JavaScriptLogo from "@/assets/skills/javaScript.svg";
+import TailwindLogo from "@/assets/skills/tailwind.svg";
+import HtmlLogo from "@/assets/skills/html5.svg";
+import CssLogo from "@/assets/skills/css3.svg";
+import NodeLogo from "@/assets/skills/nodejs.svg";
+import FastifyLogo from "@/assets/skills/fastify.svg";
+import SupabaseLogo from "@/assets/skills/supabase.svg";
+import GitLogo from "@/assets/skills/git.svg";
+
 export const techs = [
     {
         title: "Frontend",
         skills: [
-            { name: "React", icon: "./src/assets/skills/react.svg" },
-            { name: "Next.js", icon: "./src/assets/skills/nextjs.svg" },
-            { name: "TypeScript", icon: "./src/assets/skills/typeScript.svg" },
-            { name: "JavaScript", icon: "./src/assets/skills/javaScript.svg" },
-            { name: "Tailwind CSS", icon: "./src/assets/skills/tailwind.svg" },
-            { name: "HTML5", icon: "./src/assets/skills/html5.svg" },
-            { name: "CSS3", icon: "./src/assets/skills/css3.svg" },
+            { name: "React", icon: ReactLogo },
+            { name: "Next.js", icon: NextLogo },
+            { name: "TypeScript", icon: TypeScriptLogo },
+            { name: "JavaScript", icon: JavaScriptLogo },
+            { name: "Tailwind CSS", icon: TailwindLogo },
+            { name: "HTML5", icon: HtmlLogo },
+            { name: "CSS3", icon: CssLogo },
         ],
     },
     {
         title: "Backend",
         skills: [
-            { name: "Node.js", icon: "./src/assets/skills/nodejs.svg" },
-            { name: "Fastify", icon: "./src/assets/skills/fastify.svg" },
-            { name: "Supabase", icon: "./src/assets/skills/supabase.svg" },
+            { name: "Node.js", icon: NodeLogo },
+            { name: "Fastify", icon: FastifyLogo },
+            { name: "Supabase", icon: SupabaseLogo },
         ],
     },
     {
         title: "Ferramentas",
         skills: [
-            { name: "Git", icon: "./src/assets/skills/git.svg"}
+            { name: "Git", icon: GitLogo }
         ],
     },
 ]
