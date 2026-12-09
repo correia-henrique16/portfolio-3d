@@ -47,10 +47,80 @@ export function ScrollBridge({ content, factor }: ScrollBridgeProps) {
         }
         window.addEventListener('wheel', onWheel, { passive: true })
 
+        let touchScroll: {
+            startX: number
+            startY: number
+            lastY: number
+            direction: 'pending' | 'vertical' | 'horizontal'
+        } | null = null
+
+        const onTouchStart = (event: TouchEvent) => {
+            const target = event.target
+            const touch = event.touches.item(0)
+            if (
+                event.touches.length !== 1 ||
+                !(target instanceof Element) ||
+                !target.closest('#overlay') ||
+                !touch
+            ) {
+                touchScroll = null
+                return
+            }
+
+            touchScroll = {
+                startX: touch.clientX,
+                startY: touch.clientY,
+                lastY: touch.clientY,
+                direction: 'pending',
+            }
+        }
+
+        const onTouchMove = (event: TouchEvent) => {
+            if (!touchScroll || event.touches.length !== 1) {
+                touchScroll = null
+                return
+            }
+
+            const touch = event.touches.item(0)
+            if (!touch) return
+
+            const deltaX = touch.clientX - touchScroll.startX
+            const deltaY = touchScroll.startY - touch.clientY
+
+            if (touchScroll.direction === 'pending') {
+                if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 8) {
+                    touchScroll.direction = 'horizontal'
+                    return
+                }
+
+                if (Math.abs(deltaY) <= 8) return
+                touchScroll.direction = 'vertical'
+            }
+
+            if (touchScroll.direction !== 'vertical') return
+
+            if (event.cancelable) event.preventDefault()
+            scroll.el.scrollTop += touchScroll.lastY - touch.clientY
+            touchScroll.lastY = touch.clientY
+        }
+
+        const clearTouch = () => {
+            touchScroll = null
+        }
+
+        window.addEventListener('touchstart', onTouchStart, { passive: true })
+        window.addEventListener('touchmove', onTouchMove, { passive: false })
+        window.addEventListener('touchend', clearTouch, { passive: true })
+        window.addEventListener('touchcancel', clearTouch, { passive: true })
+
         return () => {
             cancelAnimationFrame(frame)
             scroll.el.removeEventListener('scroll', onScroll)
             window.removeEventListener('wheel', onWheel)
+            window.removeEventListener('touchstart', onTouchStart)
+            window.removeEventListener('touchmove', onTouchMove)
+            window.removeEventListener('touchend', clearTouch)
+            window.removeEventListener('touchcancel', clearTouch)
         }
     }, [scroll, scrollPosition])
 

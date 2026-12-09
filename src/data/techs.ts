@@ -7,6 +7,7 @@ import HtmlLogo from "@/assets/skills/html5.svg";
 import CssLogo from "@/assets/skills/css3.svg";
 import NodeLogo from "@/assets/skills/nodejs.svg";
 import FastifyLogo from "@/assets/skills/fastify.svg";
+import PythonLogo from "@/assets/skills/python.svg";
 import SupabaseLogo from "@/assets/skills/supabase.svg";
 import GitLogo from "@/assets/skills/git.svg";
 
@@ -28,6 +29,7 @@ export const techs = [
         skills: [
             { name: "Node.js", icon: NodeLogo },
             { name: "Fastify", icon: FastifyLogo },
+            { name: "Python", icon: PythonLogo },
             { name: "Supabase", icon: SupabaseLogo },
         ],
     },

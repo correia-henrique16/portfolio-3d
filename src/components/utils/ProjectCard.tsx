@@ -1,4 +1,4 @@
-import { useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { techs } from "../../data/techs"
 
 export interface ProjectInterface {
@@ -20,26 +20,24 @@ interface ProjectCardProps {
 export default function ProjectCard({ project }: ProjectCardProps) {
     const { description, githubUrl, icon, liveUrl, name, subtitle, projectTechs, video } = project
     const videoRef = useRef<HTMLVideoElement>(null)
+    
+    const [active, setActive] = useState(false)
+    const canHover = typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches
+
+    useEffect(() => {
+        const v = videoRef.current
+        if (!v) return
+        if (active) v.play().catch(() => {})
+        else { v.pause(); v.currentTime = 0 }
+    }, [active])
 
     const primaryLink = liveUrl || githubUrl
 
-    const handleMouseEnter = () => {
-        if (videoRef.current && video) {
-            videoRef.current.play().catch(() => {})
-        }
-    }
-
-    const handleMouseLeave = () => {
-        if (videoRef.current) {
-            videoRef.current.pause()
-            videoRef.current.currentTime = 0
-        }
-    }
-
     return (
         <div
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
+            onMouseEnter={() => canHover && setActive(true)}
+            onMouseLeave={() => canHover && setActive(false)}
+            onClick={() => !canHover && setActive(a => !a)}
             className="group flex flex-col justify-between w-full h-full rounded-2xl bg-[#181818] border border-neutral-800 hover:border-emerald-500/40 p-5 transition-all duration-300"
         >
             <div>
@@ -51,7 +49,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                             <img
                                 src={icon}
                                 alt={`${name}-logo`}
-                                className="w-full h-full object-cover"
+                                className={`flex items-center justify-center transition-all duration-300 ${video && active ? "opacity-0 scale-95" : ""}`}
                             />
                         </div>
                     </div>
@@ -64,12 +62,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                             loop
                             playsInline
                             preload="metadata"
-                            className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${active ? "opacity-100" : "opacity-0"}`}
                         />
                     )}
 
                     {primaryLink && (
                         <a
+                            onClick={(e) => e.stopPropagation()}
                             href={primaryLink}
                             target="_blank"
                             title={"Ver projeto"}
